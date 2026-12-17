@@ -3,8 +3,8 @@ from itertools import cycle
 pygame.mixer.init()
 clock = pygame.time.Clock()
 
-cc = pygame.mixer.Sound("../sounds/caisse_claire.mp3")
-gc = pygame.mixer.Sound("../sounds/grosse_caisse.mp3")
+cc = pygame.mixer.Sound("./sounds/caisse_claire.mp3")
+gc = pygame.mixer.Sound("./sounds/grosse_caisse.mp3")
 BPM = 120
 DUREE_NOIRE_MS = 60000.0 / BPM
 
@@ -19,7 +19,7 @@ def limite_pour_indicateur(var):
 	if var > 3 : var =0
 	return var
 	
-def boucle(window):
+def boucle():
 	
 	global derniere_noire
 	global indicateur
@@ -42,7 +42,7 @@ def boucle(window):
 			cc.play()
 		if mesure_gc[indicateur] == 1:
 			gc.play()
-	window.after(500, boucle, window)
+
 
 
 		
