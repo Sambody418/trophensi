@@ -16,14 +16,15 @@ indicateur = -1
 temps_depart = pygame.time.get_ticks()
 derniere_noire = -1
 def limite_pour_indicateur(var):
-	if var > 3 : var =0
+	if var > 7 : var =0
 	return var
 	
 def boucle():
-	
+	DUREE_NOIRE_MS = 60000.0 / BPM
 	global derniere_noire
 	global indicateur
-	print(mesure_cc)
+
+
 	
 	temps_ecoule = pygame.time.get_ticks() - temps_depart
 
@@ -36,8 +37,7 @@ def boucle():
 		indicateur += 1
 		indicateur = limite_pour_indicateur(indicateur)
 
-		
-		print(indicateur)
+
 		if mesure_cc[indicateur] == 1:
 			cc.play()
 		if mesure_gc[indicateur] == 1:
